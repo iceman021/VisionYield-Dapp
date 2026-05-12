@@ -1,0 +1,226 @@
+@import '@solana/wallet-adapter-react-ui/styles.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #020408;
+    color: #e2e8f0;
+    font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .font-cyber {
+    font-family: 'Orbitron', 'Space Grotesk', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  .font-space {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060d16;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(20, 184, 166, 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(20, 184, 166, 0.5);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-card-teal {
+    background: rgba(20, 184, 166, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(20, 184, 166, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(20, 184, 166, 0.1), inset 0 1px 0 rgba(20, 184, 166, 0.1);
+  }
+
+  .btn-teal {
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+    letter-spacing: 0.01em;
+  }
+  .btn-teal:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(20, 184, 166, 0.5), 0 4px 16px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+  }
+  .btn-teal:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .btn-teal:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .teal-text-glow {
+    text-shadow: 0 0 20px rgba(20, 184, 166, 0.5);
+  }
+
+  /* Subtle teal glow on hover — cards only */
+  .card-hover-glow {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .card-hover-glow:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.15) !important;
+    border-color: rgba(0, 255, 200, 0.3) !important;
+  }
+
+  /* Premium hover glow for centered nav menu button */
+  .nav-menu-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .nav-menu-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 200, 0.4);
+    border-color: rgba(0, 255, 200, 0.55) !important;
+  }
+
+  .stress-alert {
+    animation: pulse-teal 2s ease-in-out infinite;
+    background: rgba(20, 184, 166, 0.1);
+    border: 1px solid rgba(20, 184, 166, 0.4);
+  }
+
+  .btn-orange {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.35);
+    letter-spacing: 0.01em;
+  }
+  .btn-orange:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(249, 115, 22, 0.55), 0 4px 16px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #fb923c, #f97316);
+  }
+  .btn-orange:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .btn-orange:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ─── Light Mode Overrides ─── */
+  [data-theme="light"] body {
+    background: #f8fafc;
+    color: #0f172a;
+  }
+
+  [data-theme="light"] .light-bg-wrapper {
+    background: linear-gradient(135deg, #fff7ed 0%, #f0fdf4 50%, #f0fdfa 100%) !important;
+  }
+
+  [data-theme="light"] .glass-card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  [data-theme="light"] .glass-card-teal {
+    background: rgba(20, 184, 166, 0.07);
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 0 20px rgba(20, 184, 166, 0.08);
+  }
+
+  [data-theme="light"] .wallet-adapter-button {
+    background: linear-gradient(135deg, #f97316, #ea580c) !important;
+  }
+  [data-theme="light"] .wallet-adapter-button:hover {
+    background: linear-gradient(135deg, #fb923c, #f97316) !important;
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.4) !important;
+  }
+
+  /* ─── Wallet adapter overrides ─── */
+  .wallet-adapter-dropdown {
+    z-index: 50;
+  }
+  .wallet-adapter-modal-wrapper {
+    z-index: 50;
+    background: rgba(6, 13, 22, 0.95) !important;
+    backdrop-filter: blur(20px);
+  }
+  .wallet-adapter-button {
+    background: linear-gradient(135deg, #14b8a6, #0d9488) !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+  }
+  .wallet-adapter-button:hover {
+    background: linear-gradient(135deg, #2dd4bf, #14b8a6) !important;
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.4) !important;
+  }
+  .wallet-adapter-modal-title {
+    color: #e2e8f0 !important;
+  }
+  .wallet-adapter-modal-list li {
+    color: #e2e8f0 !important;
+  }
+}
+
+/* Range slider thumb — premium dark theme */
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 10px rgba(239,68,68,0.5);
+  cursor: pointer;
+  margin-top: -3px;
+}
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 10px rgba(239,68,68,0.5);
+  cursor: pointer;
+}
